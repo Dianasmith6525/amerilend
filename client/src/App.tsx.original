@@ -1,0 +1,267 @@
+import React from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { Box } from '@mui/material';
+
+import TestComponent from './TestComponent';
+
+const App: React.FC = () => {
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <Box component="main" sx={{ flexGrow: 1, pt: 2 }}>
+        <Routes>
+          <Route path="/" element={<TestComponent />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Box>
+    </Box>
+  );
+};
+
+export default App;
+
+// Protected pages
+import DashboardPage from './pages/dashboard/DashboardPage';
+import LoanApplicationPage from './pages/loans/LoanApplicationPage';
+import LoanListPage from './pages/loans/LoanListPage';
+import LoanDetailsPage from './pages/loans/LoanDetailsPage';
+import PaymentHistoryPage from './pages/loans/PaymentHistoryPage';
+import PaymentPage from './pages/payments/PaymentPage';
+import AutoPayPage from './pages/payments/AutoPayPage';
+import ProfilePage from './pages/profile/ProfilePage';
+import DocumentsPage from './pages/documents/DocumentsPage';
+import BankingPage from './pages/banking/BankingPage';
+
+// Web3 pages
+import Web3LoanApplicationPage from './pages/loans/Web3LoanApplicationPage';
+import Web3LoanDashboard from './pages/dashboard/Web3LoanDashboard';
+
+// Admin pages
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminUsersPage from './pages/admin/AdminUsersPage';
+import AdminApplicationsPage from './pages/admin/AdminApplicationsPage';
+import AdminLoansPage from './pages/admin/AdminLoansPage';
+import AdminReportsPage from './pages/admin/AdminReportsPage';
+import DocumentVerificationPage from './pages/admin/DocumentVerificationPage';
+import AISupportDashboard from './pages/admin/AISupportDashboard';
+
+// Legal pages
+import TermsConditionsPage from './pages/legal/TermsConditionsPage';
+import PrivacyPolicyPage from './pages/legal/PrivacyPolicyPage';
+import LoanTermsPage from './pages/legal/LoanTermsPage';
+import CompliancePage from './pages/legal/RegulatoryCompliancePage';
+import ResponsibleLendingPage from './pages/legal/ResponsibleLendingPage';
+import CookiePolicyPage from './pages/legal/CookiePolicyPage';
+
+interface ProtectedRouteProps {
+  children: React.ReactNode;
+  requireAdmin?: boolean;
+}
+
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, requireAdmin = false }) => {
+  const { isAuthenticated, user } = useAuth();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (requireAdmin && user?.role !== 'admin' && user?.role !== 'underwriter') {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return <>{children}</>;
+};
+
+const App: React.FC = () => {
+  const { isLoading } = useAuth();
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <Navbar />
+      <Box component="main" sx={{ flexGrow: 1, pt: 2 }}>
+        <Routes>
+          {/* Public routes */}
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          
+          {/* Legal pages (public) */}
+          <Route path="/legal/terms-and-conditions" element={<TermsConditionsPage />} />
+          <Route path="/legal/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/legal/loan-terms" element={<LoanTermsPage />} />
+          <Route path="/legal/compliance" element={<CompliancePage />} />
+          <Route path="/legal/responsible-lending" element={<ResponsibleLendingPage />} />
+          <Route path="/legal/cookie-policy" element={<CookiePolicyPage />} />
+
+          {/* Protected routes */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/loans/apply"
+            element={
+              <ProtectedRoute>
+                <LoanApplicationPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/loans/web3/apply"
+            element={
+              <ProtectedRoute>
+                <Web3LoanApplicationPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/loans"
+            element={
+              <ProtectedRoute>
+                <LoanListPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/web3"
+            element={
+              <ProtectedRoute>
+                <Web3LoanDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/loans/:id"
+            element={
+              <ProtectedRoute>
+                <LoanDetailsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/loans/:loanId/payments"
+            element={
+              <ProtectedRoute>
+                <PaymentHistoryPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/payment/:loanId"
+            element={
+              <ProtectedRoute>
+                <PaymentPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/loans/:loanId/auto-pay"
+            element={
+              <ProtectedRoute>
+                <AutoPayPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <ProfilePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/documents"
+            element={
+              <ProtectedRoute>
+                <DocumentsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/banking"
+            element={
+              <ProtectedRoute>
+                <BankingPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Admin routes */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute requireAdmin>
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/users"
+            element={
+              <ProtectedRoute requireAdmin>
+                <AdminUsersPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/applications"
+            element={
+              <ProtectedRoute requireAdmin>
+                <AdminApplicationsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/loans"
+            element={
+              <ProtectedRoute requireAdmin>
+                <AdminLoansPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/reports"
+            element={
+              <ProtectedRoute requireAdmin>
+                <AdminReportsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/documents"
+            element={
+              <ProtectedRoute requireAdmin>
+                <DocumentVerificationPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/ai-support"
+            element={
+              <ProtectedRoute requireAdmin>
+                <AISupportDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Catch all */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Box>
+      <Footer />
+      <CookieConsent />
+      <AIChatSupport />
+    </Box>
+  );
+};
+
+export default App;

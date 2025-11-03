@@ -1,0 +1,123 @@
+{
+  "testSuite": "AmeriLend Platform System Integration Tests",
+  "executionDate": "2025-11-01T08:20:55.479Z",
+  "results": {
+    "total": 17,
+    "passed": 13,
+    "failed": 4,
+    "warnings": 0,
+    "tests": [
+      {
+        "name": "Communication Service Init",
+        "status": "PASSED",
+        "details": "Service loaded and initialized successfully",
+        "timestamp": "2025-11-01T08:20:53.308Z"
+      },
+      {
+        "name": "Business Intelligence Service Init",
+        "status": "PASSED",
+        "details": "Service loaded and initialized successfully",
+        "timestamp": "2025-11-01T08:20:53.316Z"
+      },
+      {
+        "name": "Compliance Service Init",
+        "status": "PASSED",
+        "details": "Service loaded and initialized successfully",
+        "timestamp": "2025-11-01T08:20:53.340Z"
+      },
+      {
+        "name": "File Structure Integrity",
+        "status": "PASSED",
+        "details": "100.0% file integrity",
+        "timestamp": "2025-11-01T08:20:53.363Z"
+      },
+      {
+        "name": "Health Endpoint",
+        "status": "PASSED",
+        "details": "API server is running and healthy",
+        "timestamp": "2025-11-01T08:20:53.472Z"
+      },
+      {
+        "name": "API Connectivity",
+        "status": "PASSED",
+        "details": "Core API endpoints accessible",
+        "timestamp": "2025-11-01T08:20:53.908Z"
+      },
+      {
+        "name": "Database Models",
+        "status": "PASSED",
+        "details": "Models loaded and Sequelize available",
+        "timestamp": "2025-11-01T08:20:55.342Z"
+      },
+      {
+        "name": "Communication Integration",
+        "status": "PASSED",
+        "details": "Dashboard data generation successful",
+        "timestamp": "2025-11-01T08:20:55.345Z"
+      },
+      {
+        "name": "BI Integration",
+        "status": "FAILED",
+        "details": "BI dashboard data incomplete",
+        "timestamp": "2025-11-01T08:20:55.346Z"
+      },
+      {
+        "name": "Compliance Integration",
+        "status": "FAILED",
+        "details": "Compliance health check failed",
+        "timestamp": "2025-11-01T08:20:55.348Z"
+      },
+      {
+        "name": "Dashboard Accessibility",
+        "status": "PASSED",
+        "details": "100.0% dashboards accessible",
+        "timestamp": "2025-11-01T08:20:55.374Z"
+      },
+      {
+        "name": "Cross-Service Communication",
+        "status": "PASSED",
+        "details": "Services can communicate effectively",
+        "timestamp": "2025-11-01T08:20:55.391Z"
+      },
+      {
+        "name": "Data Flow Validation",
+        "status": "FAILED",
+        "details": "Cannot read properties of undefined (reading 'includes')",
+        "timestamp": "2025-11-01T08:20:55.406Z"
+      },
+      {
+        "name": "Security Integration",
+        "status": "FAILED",
+        "details": "Cannot read properties of undefined (reading 'includes')",
+        "timestamp": "2025-11-01T08:20:55.412Z"
+      },
+      {
+        "name": "Performance Baseline",
+        "status": "PASSED",
+        "details": "Average response time: 0.67ms",
+        "timestamp": "2025-11-01T08:20:55.418Z"
+      },
+      {
+        "name": "Error Handling",
+        "status": "PASSED",
+        "details": "100.0% error scenarios handled correctly",
+        "timestamp": "2025-11-01T08:20:55.426Z"
+      },
+      {
+        "name": "Frontend-Backend Integration",
+        "status": "PASSED",
+        "details": "100.0% dashboards properly integrated",
+        "timestamp": "2025-11-01T08:20:55.434Z"
+      }
+    ]
+  },
+  "systemAssessment": {
+    "successRate": "76.5%",
+    "status": "MOSTLY_READY"
+  },
+  "recommendations": [
+    "🔧 Address warning items before production",
+    "⚡ Optimize performance bottlenecks",
+    "🧪 Increase test coverage"
+  ]
+}

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmeriLend PWA - Progressive Web App Manager</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1a237e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="AmeriLend">
+    <link rel="apple-touch-icon" href="/assets/logo-192.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 1rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1a237e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "📱";
+            font-size: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .pwa-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a237e;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 0.5rem;
+        }
+
+        .status-supported { background: #4caf50; }
+        .status-not-supported { background: #f44336; }
+        .status-pending { background: #ff9800; }
+
+        .feature-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 0.25rem;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #1a237e;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #303f9f;
+        }
+
+        .btn-secondary {
+            background: #666;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #777;
+        }
+
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .install-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .install-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .notification-test {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .test-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .results-panel {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid #1a237e;
+        }
+
+        .results-content {
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1a237e;
+        }
+
+        .feature-description {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        @media (max-width: 768px) {
+            .pwa-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .test-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">AmeriLend PWA Manager</div>
+            <div>
+                <button class="btn btn-primary" onclick="checkPWAStatus()">Refresh Status</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- PWA Installation Section -->
+        <div class="install-section" id="installSection">
+            <div class="install-icon">📲</div>
+            <h2>Install AmeriLend App</h2>
+            <p>Get the full app experience with offline access, push notifications, and native-like performance.</p>
+            <button class="btn btn-success" id="installButton" onclick="installPWA()" style="display: none;">
+                Install App
+            </button>
+            <div id="installStatus">Checking installation status...</div>
+        </div>
+
+        <!-- PWA Feature Status -->
+        <div class="pwa-grid">
+            <!-- Service Worker Status -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        Service Worker
+                        <span class="status-indicator status-pending" id="sw-status"></span>
+                    </div>
+                    <div>🔧</div>
+                </div>
+                <p>Handles offline functionality, caching, and background sync.</p>
+                <ul class="feature-list">
+                    <li>Registration Status <span id="sw-registration">Checking...</span></li>
+                    <li>Update Available <span id="sw-update">No</span></li>
+                    <li>Cache Version <span id="sw-version">Unknown</span></li>
+                    <li>Offline Support <span id="sw-offline">Ready</span></li>
+                </ul>
+                <div>
+                    <button class="btn btn-primary btn-small" onclick="updateServiceWorker()">Update SW</button>
+                    <button class="btn btn-secondary btn-small" onclick="testOffline()">Test Offline</button>
+                </div>
+            </div>
+
+            <!-- Push Notifications -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        Push Notifications
+                        <span class="status-indicator status-pending" id="push-status"></span>
+                    </div>
+                    <div>🔔</div>
+                </div>
+                <p>Receive important loan updates and notifications even when the app is closed.</p>
+                <ul class="feature-list">
+                    <li>Browser Support <span id="push-support">Checking...</span></li>
+                    <li>Permission <span id="push-permission">Not requested</span></li>
+                    <li>Subscription <span id="push-subscription">Not subscribed</span></li>
+                    <li>VAPID Configured <span id="vapid-status">Unknown</span></li>
+                </ul>
+                <div>
+                    <button class="btn btn-primary btn-small" onclick="enableNotifications()" id="enableNotifications">Enable</button>
+                    <button class="btn btn-secondary btn-small" onclick="testNotification()">Test</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Testing -->
+        <div class="notification-test">
+            <h3>Push Notification Testing</h3>
+            <p>Test different types of push notifications to see how they work.</p>
+            
+            <div class="test-controls">
+                <button class="btn btn-primary" onclick="sendTestNotification('loan_approved')">Loan Approved</button>
+                <button class="btn btn-primary" onclick="sendTestNotification('payment_due')">Payment Due</button>
+                <button class="btn btn-primary" onclick="sendTestNotification('security_alert')">Security Alert</button>
+                <button class="btn btn-primary" onclick="sendTestNotification('document_required')">Documents Required</button>
+                <button class="btn btn-primary" onclick="sendTestNotification('promotional')">Promotional</button>
+                <button class="btn btn-secondary" onclick="sendCustomNotification()">Custom</button>
+            </div>
+            
+            <div id="notification-results" class="results-panel" style="display: none;">
+                <h4>Notification Results:</h4>
+                <div id="notification-content" class="results-content"></div>
+            </div>
+        </div>
+
+        <!-- PWA Features Overview -->
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Fast Performance</div>
+                <div class="feature-description">
+                    Optimized loading with intelligent caching and preloading strategies
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <div class="feature-title">Native Experience</div>
+                <div class="feature-description">
+                    Full-screen app experience with native navigation and gestures
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <div class="feature-title">Background Sync</div>
+                <div class="feature-description">
+                    Actions are queued and synced when connection is restored
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Smart Caching</div>
+                <div class="feature-description">
+                    Intelligent resource caching for optimal performance and offline use
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <div class="feature-title">Secure</div>
+                <div class="feature-description">
+                    HTTPS-only with secure push notification endpoints
+                </div>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <div class="feature-title">Cross-Platform</div>
+                <div class="feature-description">
+                    Works seamlessly across all devices and operating systems
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div id="notification-content-popup"></div>
+    </div>
+
+    <script>
+        let deferredPrompt;
+        let swRegistration;
+
+        // Initialize PWA manager
+        document.addEventListener('DOMContentLoaded', function() {
+            checkPWAStatus();
+            registerServiceWorker();
+            setupInstallPrompt();
+        });
+
+        // Check PWA feature support and status
+        async function checkPWAStatus() {
+            // Service Worker support
+            if ('serviceWorker' in navigator) {
+                document.getElementById('sw-status').className = 'status-indicator status-supported';
+                document.getElementById('sw-registration').textContent = 'Supported';
+            } else {
+                document.getElementById('sw-status').className = 'status-indicator status-not-supported';
+                document.getElementById('sw-registration').textContent = 'Not Supported';
+            }
+
+            // Push notification support
+            if ('PushManager' in window && 'Notification' in window) {
+                document.getElementById('push-status').className = 'status-indicator status-supported';
+                document.getElementById('push-support').textContent = 'Supported';
+                
+                // Check permission
+                const permission = Notification.permission;
+                document.getElementById('push-permission').textContent = permission;
+                
+                if (permission === 'granted') {
+                    checkSubscriptionStatus();
+                }
+            } else {
+                document.getElementById('push-status').className = 'status-indicator status-not-supported';
+                document.getElementById('push-support').textContent = 'Not Supported';
+            }
+
+            // Check VAPID configuration
+            try {
+                const response = await fetch('/api/pwa/vapid-public-key');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('vapid-status').textContent = 'Configured';
+                } else {
+                    document.getElementById('vapid-status').textContent = 'Not Configured';
+                }
+            } catch (error) {
+                document.getElementById('vapid-status').textContent = 'Error';
+            }
+        }
+
+        // Register service worker
+        async function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                try {
+                    swRegistration = await navigator.serviceWorker.register('/sw.js');
+                    console.log('Service Worker registered:', swRegistration);
+                    
+                    document.getElementById('sw-registration').textContent = 'Registered';
+                    
+                    // Check for updates
+                    swRegistration.addEventListener('updatefound', () => {
+                        document.getElementById('sw-update').textContent = 'Available';
+                        showNotification('Service Worker update available');
+                    });
+                    
+                    // Get version
+                    if (swRegistration.active) {
+                        const messageChannel = new MessageChannel();
+                        messageChannel.port1.onmessage = (event) => {
+                            if (event.data.version) {
+                                document.getElementById('sw-version').textContent = event.data.version;
+                            }
+                        };
+                        swRegistration.active.postMessage({ type: 'GET_VERSION' }, [messageChannel.port2]);
+                    }
+                    
+                } catch (error) {
+                    console.error('Service Worker registration failed:', error);
+                    document.getElementById('sw-registration').textContent = 'Failed';
+                }
+            }
+        }
+
+        // Setup install prompt
+        function setupInstallPrompt() {
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                document.getElementById('installButton').style.display = 'inline-block';
+                document.getElementById('installStatus').textContent = 'Ready to install';
+            });
+
+            window.addEventListener('appinstalled', (evt) => {
+                document.getElementById('installButton').style.display = 'none';
+                document.getElementById('installStatus').textContent = 'App installed successfully!';
+                showNotification('AmeriLend app installed successfully!');
+            });
+        }
+
+        // Install PWA
+        async function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                
+                if (outcome === 'accepted') {
+                    showNotification('App installation started');
+                } else {
+                    showNotification('App installation cancelled', 'error');
+                }
+                
+                deferredPrompt = null;
+            }
+        }
+
+        // Enable push notifications
+        async function enableNotifications() {
+            try {
+                const permission = await Notification.requestPermission();
+                document.getElementById('push-permission').textContent = permission;
+                
+                if (permission === 'granted') {
+                    await subscribeToPush();
+                    showNotification('Push notifications enabled!');
+                } else {
+                    showNotification('Push notifications denied', 'error');
+                }
+            } catch (error) {
+                console.error('Failed to enable notifications:', error);
+                showNotification('Failed to enable notifications', 'error');
+            }
+        }
+
+        // Subscribe to push notifications
+        async function subscribeToPush() {
+            try {
+                // Get VAPID public key
+                const vapidResponse = await fetch('/api/pwa/vapid-public-key');
+                const vapidData = await vapidResponse.json();
+                
+                if (!vapidData.success) {
+                    throw new Error('VAPID key not available');
+                }
+                
+                // Subscribe
+                const subscription = await swRegistration.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey: vapidData.publicKey
+                });
+                
+                // Send subscription to server
+                const response = await fetch('/api/pwa/subscribe', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer mock-token' // In real app, use actual JWT
+                    },
+                    body: JSON.stringify({ subscription })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('push-subscription').textContent = 'Subscribed';
+                    showNotification('Successfully subscribed to push notifications');
+                } else {
+                    throw new Error(data.message);
+                }
+                
+            } catch (error) {
+                console.error('Failed to subscribe to push notifications:', error);
+                document.getElementById('push-subscription').textContent = 'Failed';
+                showNotification('Failed to subscribe to push notifications', 'error');
+            }
+        }
+
+        // Check subscription status
+        async function checkSubscriptionStatus() {
+            try {
+                if (swRegistration && swRegistration.pushManager) {
+                    const subscription = await swRegistration.pushManager.getSubscription();
+                    
+                    if (subscription) {
+                        document.getElementById('push-subscription').textContent = 'Subscribed';
+                    } else {
+                        document.getElementById('push-subscription').textContent = 'Not Subscribed';
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to check subscription status:', error);
+            }
+        }
+
+        // Test notification
+        async function testNotification() {
+            try {
+                const response = await fetch('/api/pwa/test', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer mock-token'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('Test notification sent!');
+                    displayResults('notification', data);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Failed to send test notification:', error);
+                showNotification('Failed to send test notification', 'error');
+            }
+        }
+
+        // Send specific test notification
+        async function sendTestNotification(type) {
+            const notifications = {
+                loan_approved: {
+                    loanData: { applicationId: 'TEST-001', amount: 25000 },
+                    notificationType: 'application_approved'
+                },
+                payment_due: {
+                    loanData: { loanId: 'LOAN-001', paymentAmount: 587.50, dueDate: '2025-12-01' },
+                    notificationType: 'payment_due'
+                },
+                security_alert: {
+                    securityData: { device: 'iPhone 15', location: 'New York, NY' },
+                    notificationType: 'login_new_device'
+                },
+                document_required: {
+                    loanData: { applicationId: 'TEST-001' },
+                    notificationType: 'document_required'
+                },
+                promotional: {
+                    promoData: {
+                        title: '🎁 Special Rate Offer!',
+                        body: 'Get 0.5% off your next loan with our limited-time promotion.',
+                        url: '/promotions'
+                    }
+                }
+            };
+
+            const notificationData = notifications[type];
+            if (!notificationData) return;
+
+            try {
+                let endpoint = '/api/pwa/loan-notification';
+                if (type === 'security_alert') endpoint = '/api/pwa/security-notification';
+                if (type === 'promotional') endpoint = '/api/pwa/promotional-notification';
+
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer mock-token'
+                    },
+                    body: JSON.stringify({
+                        userId: 'mock-user-id',
+                        ...notificationData
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(`${type} notification sent!`);
+                    displayResults('notification', data);
+                } else {
+                    throw new Error(data.message);
+                }
+            } catch (error) {
+                console.error('Failed to send notification:', error);
+                showNotification('Failed to send notification', 'error');
+            }
+        }
+
+        // Send custom notification
+        function sendCustomNotification() {
+            const title = prompt('Notification title:');
+            const body = prompt('Notification body:');
+            
+            if (title && body) {
+                // This would send a custom notification
+                showNotification('Custom notification feature coming soon');
+            }
+        }
+
+        // Update service worker
+        async function updateServiceWorker() {
+            if (swRegistration) {
+                try {
+                    await swRegistration.update();
+                    showNotification('Service Worker updated');
+                } catch (error) {
+                    console.error('Failed to update service worker:', error);
+                    showNotification('Failed to update Service Worker', 'error');
+                }
+            }
+        }
+
+        // Test offline functionality
+        function testOffline() {
+            // Simulate offline mode
+            showNotification('Offline test: Try navigating the app with network disabled');
+        }
+
+        // Helper functions
+        function displayResults(type, data) {
+            const resultsPanel = document.getElementById(`${type}-results`);
+            const contentDiv = document.getElementById(`${type}-content`);
+            
+            resultsPanel.style.display = 'block';
+            contentDiv.textContent = JSON.stringify(data, null, 2);
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const content = document.getElementById('notification-content-popup');
+            
+            content.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

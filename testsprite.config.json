@@ -1,0 +1,193 @@
+{
+  "name": "AmeriLend Loan Application Testing",
+  "description": "Comprehensive testing suite for AmeriLend loan application system",
+  "baseUrl": "http://localhost:5000",
+  "apiKey": "sk-user-v-fmP...gVBV8",
+  "testSuites": [
+    {
+      "name": "Authentication Tests",
+      "description": "Test user registration, login, and JWT authentication",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/auth/register",
+          "description": "User registration with complete validation",
+          "testCases": [
+            {
+              "name": "Valid user registration",
+              "payload": {
+                "email": "testuser@example.com",
+                "password": "TestPassword123!",
+                "firstName": "Test",
+                "lastName": "User",
+                "phone": "(555) 123-4567",
+                "ssn": "123-45-6789",
+                "dateOfBirth": "1990-01-01",
+                "address": {
+                  "street": "123 Test Street",
+                  "city": "Test City",
+                  "state": "CA",
+                  "zipCode": "12345"
+                },
+                "employmentStatus": "employed",
+                "annualIncome": 75000
+              },
+              "expectedStatus": 201
+            },
+            {
+              "name": "Invalid email format",
+              "payload": {
+                "email": "invalid-email",
+                "password": "TestPassword123!"
+              },
+              "expectedStatus": 400
+            }
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "description": "User login authentication",
+          "testCases": [
+            {
+              "name": "Valid login credentials",
+              "payload": {
+                "email": "testuser@example.com",
+                "password": "TestPassword123!"
+              },
+              "expectedStatus": 200
+            },
+            {
+              "name": "Invalid credentials",
+              "payload": {
+                "email": "testuser@example.com",
+                "password": "wrongpassword"
+              },
+              "expectedStatus": 401
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Document Verification Tests",
+      "description": "Test document upload, verification workflow, and admin management",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/admin/documents",
+          "description": "List all documents for admin review",
+          "requiresAuth": true,
+          "adminOnly": true,
+          "testCases": [
+            {
+              "name": "Admin can list documents",
+              "expectedStatus": 200
+            },
+            {
+              "name": "User cannot access admin endpoint",
+              "userRole": "user",
+              "expectedStatus": 403
+            }
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/api/admin/documents/{id}/review",
+          "description": "Approve or reject documents",
+          "requiresAuth": true,
+          "adminOnly": true,
+          "testCases": [
+            {
+              "name": "Approve document with comments",
+              "payload": {
+                "action": "approve",
+                "comments": "Document verified successfully"
+              },
+              "expectedStatus": 200
+            },
+            {
+              "name": "Reject document with reason",
+              "payload": {
+                "action": "reject",
+                "comments": "Document quality insufficient"
+              },
+              "expectedStatus": 200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Payment Integration Tests",
+      "description": "Test Authorize.Net payment processing and Bitcoin payments",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/payments/process",
+          "description": "Process credit card payments via Authorize.Net",
+          "requiresAuth": true,
+          "testCases": [
+            {
+              "name": "Valid credit card payment",
+              "payload": {
+                "amount": 100.00,
+                "cardNumber": "4111111111111111",
+                "expiryMonth": "12",
+                "expiryYear": "2025",
+                "cvv": "123",
+                "billingAddress": {
+                  "firstName": "Test",
+                  "lastName": "User",
+                  "address": "123 Test St",
+                  "city": "Test City",
+                  "state": "CA",
+                  "zipCode": "12345"
+                }
+              },
+              "expectedStatus": 200
+            }
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/api/payments/bitcoin/price",
+          "description": "Get current Bitcoin price",
+          "testCases": [
+            {
+              "name": "Bitcoin price endpoint",
+              "expectedStatus": 200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Health and System Tests",
+      "description": "Test system health and API availability",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/health",
+          "description": "System health check",
+          "testCases": [
+            {
+              "name": "Health endpoint responds",
+              "expectedStatus": 200,
+              "expectedResponseFields": ["status", "message", "timestamp"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notifications": {
+    "email": "dianasmith6555@gmail.com",
+    "onFailure": true,
+    "onSuccess": false
+  },
+  "schedule": {
+    "enabled": false,
+    "cron": "0 */6 * * *"
+  }
+}

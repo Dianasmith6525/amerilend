@@ -1,0 +1,42 @@
+{
+  "timestamp": "2025-10-31T03:16:25.549Z",
+  "testType": "Web3 Integration Tests",
+  "results": [
+    {
+      "test": "Crypto Prices",
+      "status": "FAILED",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "test": "Loan Products",
+      "status": "FAILED",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "test": "Term Calculation",
+      "status": "FAILED",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "test": "Wallet Validation",
+      "status": "FAILED",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "test": "DeFi Protocols",
+      "status": "FAILED",
+      "error": "Request failed with status code 404"
+    },
+    {
+      "test": "Frontend Routes",
+      "status": "PARTIAL"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 0,
+    "partial": 1,
+    "failed": 5,
+    "successRate": "8.3%"
+  }
+}

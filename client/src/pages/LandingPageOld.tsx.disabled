@@ -1,0 +1,656 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Box,
+  Container,
+  Typography,
+  Button,
+  Grid,
+  Card,
+  Paper,
+} from '@mui/material';
+import {
+  Security,
+  Speed,
+  Support,
+  AttachMoney,
+  TrendingUp,
+  CheckCircle,
+} from '@mui/icons-material';
+import PreQualificationTool from '../components/common/PreQualificationTool';
+import FinancialEducationHub from '../components/common/FinancialEducationHub';
+
+const LandingPage: React.FC = () => {
+  return (
+    <Box sx={{ backgroundColor: '#ffffff' }}>
+      {/* Hero Section - MoneyLion Style */}
+      <Box
+        sx={{
+          background: 'linear-gradient(135deg, #1B1F3A 0%, #6B4DE7 100%)',
+          color: 'white',
+          py: { xs: 8, md: 12 },
+          px: 3,
+          textAlign: 'center',
+          position: 'relative',
+          overflow: 'hidden',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'url("/images/financial-planning-hero.jpg")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            opacity: 0.1,
+            zIndex: 0,
+          },
+        }}
+      >
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
+          <Typography 
+            variant="h1" 
+            component="h1" 
+            gutterBottom
+            sx={{ 
+              fontSize: { xs: '2.5rem', md: '4rem' },
+              fontWeight: 800,
+              mb: 3,
+              color: 'white',
+              textShadow: '0 2px 4px rgba(0,0,0,0.1)',
+            }}
+          >
+            Make Money Easy
+          </Typography>
+          <Typography 
+            variant="h5" 
+            sx={{ 
+              mb: 6, 
+              opacity: 0.95,
+              fontSize: { xs: '1.1rem', md: '1.5rem' },
+              fontWeight: 400,
+              maxWidth: '600px',
+              mx: 'auto',
+              lineHeight: 1.4,
+            }}
+          >
+            Fast, secure loans designed for Americans. Get up to $50,000 with competitive rates and flexible terms.
+          </Typography>
+          <Box sx={{ display: 'flex', gap: 3, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Button
+              variant="contained"
+              size="large"
+              component={Link}
+              to="/register"
+              sx={{ 
+                px: 5, 
+                py: 2,
+                fontSize: '1.1rem',
+                background: 'linear-gradient(135deg, #00B88F 0%, #4CD8B5 100%)',
+                borderRadius: '50px',
+                textTransform: 'none',
+                fontWeight: 600,
+                boxShadow: '0 8px 32px rgba(0, 184, 143, 0.3)',
+                '&:hover': {
+                  transform: 'translateY(-2px)',
+                  boxShadow: '0 12px 40px rgba(0, 184, 143, 0.4)',
+                },
+              }}
+            >
+              Get Started Today
+            </Button>
+            <Button
+              variant="outlined"
+              size="large"
+              component={Link}
+              to="/login"
+              sx={{ 
+                px: 5,
+                py: 2,
+                fontSize: '1.1rem',
+                color: 'white', 
+                borderColor: 'rgba(255,255,255,0.3)',
+                borderRadius: '50px',
+                textTransform: 'none',
+                fontWeight: 600,
+                backdropFilter: 'blur(10px)',
+                background: 'rgba(255,255,255,0.1)',
+                '&:hover': { 
+                  borderColor: 'white',
+                  background: 'rgba(255,255,255,0.2)',
+                  transform: 'translateY(-2px)',
+                }
+              }}
+            >
+              Sign In
+            </Button>
+          </Box>
+        </Container>
+      </Box>
+
+      {/* Features Section - MoneyLion Style */}
+      <Container maxWidth="lg" sx={{ py: { xs: 8, md: 12 } }}>
+        <Box sx={{ textAlign: 'center', mb: 8 }}>
+          <Typography 
+            variant="h2" 
+            component="h2" 
+            gutterBottom
+            sx={{ 
+              fontSize: { xs: '2rem', md: '3rem' },
+              fontWeight: 700,
+              color: '#1B1F3A',
+              mb: 3,
+            }}
+          >
+            Why Choose AmeriLend?
+          </Typography>
+          <Typography 
+            variant="h6" 
+            color="text.secondary" 
+            sx={{ 
+              fontSize: { xs: '1rem', md: '1.25rem' },
+              maxWidth: '600px',
+              mx: 'auto',
+              lineHeight: 1.6,
+            }}
+          >
+            Fast, secure, and reliable financial solutions designed specifically for Americans
+          </Typography>
+        </Box>
+
+        <Grid container spacing={4}>
+          <Grid item xs={12} md={4}>
+            <Card 
+              sx={{ 
+                height: '100%', 
+                textAlign: 'center', 
+                p: 4,
+                background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                border: '2px solid transparent',
+                borderRadius: '20px',
+                '&:hover': {
+                  borderColor: '#00B88F',
+                  transform: 'translateY(-8px)',
+                  boxShadow: '0 20px 60px rgba(0, 184, 143, 0.15)',
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  width: 80,
+                  height: 80,
+                  mx: 'auto',
+                  mb: 3,
+                  background: 'linear-gradient(135deg, #00B88F 0%, #4CD8B5 100%)',
+                  borderRadius: '20px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Security sx={{ fontSize: 40, color: 'white' }} />
+              </Box>
+              <Typography 
+                variant="h5" 
+                gutterBottom
+                sx={{ 
+                  fontWeight: 600,
+                  color: '#1B1F3A',
+                  mb: 2,
+                }}
+              >
+                Bank-Level Security
+              </Typography>
+              <Typography 
+                variant="body1" 
+                color="text.secondary"
+                sx={{ lineHeight: 1.6 }}
+              >
+                Your data is protected with enterprise-grade encryption and security protocols trusted by major financial institutions.
+              </Typography>
+            </Card>
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <Card 
+              sx={{ 
+                height: '100%', 
+                textAlign: 'center', 
+                p: 4,
+                background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                border: '2px solid transparent',
+                borderRadius: '20px',
+                '&:hover': {
+                  borderColor: '#6B4DE7',
+                  transform: 'translateY(-8px)',
+                  boxShadow: '0 20px 60px rgba(107, 77, 231, 0.15)',
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  width: 80,
+                  height: 80,
+                  mx: 'auto',
+                  mb: 3,
+                  background: 'linear-gradient(135deg, #6B4DE7 0%, #9977ED 100%)',
+                  borderRadius: '20px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Speed sx={{ fontSize: 40, color: 'white' }} />
+              </Box>
+              <Typography 
+                variant="h5" 
+                gutterBottom
+                sx={{ 
+                  fontWeight: 600,
+                  color: '#1B1F3A',
+                  mb: 2,
+                }}
+              >
+                Lightning Fast
+              </Typography>
+              <Typography 
+                variant="body1" 
+                color="text.secondary"
+                sx={{ lineHeight: 1.6 }}
+              >
+                Get approved in minutes and receive funds as fast as the same day. No lengthy paperwork or waiting periods.
+              </Typography>
+            </Card>
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <Card 
+              sx={{ 
+                height: '100%', 
+                textAlign: 'center', 
+                p: 4,
+                background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
+                border: '2px solid transparent',
+                borderRadius: '20px',
+                '&:hover': {
+                  borderColor: '#F59E0B',
+                  transform: 'translateY(-8px)',
+                  boxShadow: '0 20px 60px rgba(245, 158, 11, 0.15)',
+                },
+              }}
+            >
+              <Box
+                sx={{
+                  width: 80,
+                  height: 80,
+                  mx: 'auto',
+                  mb: 3,
+                  background: 'linear-gradient(135deg, #F59E0B 0%, #FCD34D 100%)',
+                  borderRadius: '20px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Support sx={{ fontSize: 40, color: 'white' }} />
+              </Box>
+              <Typography 
+                variant="h5" 
+                gutterBottom
+                sx={{ 
+                  fontWeight: 600,
+                  color: '#1B1F3A',
+                  mb: 2,
+                }}
+              >
+                24/7 Support
+              </Typography>
+              <Typography 
+                variant="body1" 
+                color="text.secondary"
+                sx={{ lineHeight: 1.6 }}
+              >
+                Our dedicated support team is available around the clock to help you with any questions or concerns.
+              </Typography>
+            </Card>
+          </Grid>
+        </Grid>
+      </Container>
+                }}
+              >
+                Bank-Level Security
+              </Typography>
+              <Typography color="text.secondary">
+                Your personal and financial information is protected with industry-leading encryption and security measures.
+              </Typography>
+            </Card>
+          </Grid>
+          
+          <Grid item xs={12} md={4}>
+            <Card sx={{ height: '100%', textAlign: 'center', p: 3 }}>
+              <Box
+                component="img"
+                src="/images/business-success.jpg"
+                alt="Fast loan approvals"
+                sx={{
+                  width: '100%',
+                  height: 200,
+                  objectFit: 'cover',
+                  borderRadius: 1,
+                  mb: 2
+                }}
+              />
+              <Speed sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
+              <Typography variant="h5" gutterBottom>
+                Fast Approvals
+              </Typography>
+              <Typography color="text.secondary">
+                Get approved in minutes with our streamlined application process and automated underwriting system.
+              </Typography>
+            </Card>
+          </Grid>
+          
+          <Grid item xs={12} md={4}>
+            <Card sx={{ height: '100%', textAlign: 'center', p: 3 }}>
+              <Box
+                component="img"
+                src="/images/customer-support.jpg"
+                alt="Expert customer support"
+                sx={{
+                  width: '100%',
+                  height: 200,
+                  objectFit: 'cover',
+                  borderRadius: 1,
+                  mb: 2
+                }}
+              />
+              <Support sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
+              <Typography variant="h5" gutterBottom>
+                Expert Support
+              </Typography>
+              <Typography color="text.secondary">
+                Our dedicated team of loan specialists is here to guide you through every step of the process.
+              </Typography>
+            </Card>
+          </Grid>
+        </Grid>
+      </Container>
+
+      {/* Loan Types Section */}
+      <Box sx={{ bgcolor: 'background.default', py: 8 }}>
+        <Container maxWidth="lg">
+          <Typography variant="h2" component="h2" textAlign="center" gutterBottom>
+            Loan Solutions for Every Need
+          </Typography>
+          
+          <Grid container spacing={4} sx={{ mt: 4 }}>
+            {[
+              { 
+                title: 'Personal Loans', 
+                amount: '$1,000 - $100,000', 
+                icon: <AttachMoney />,
+                image: '/images/happy-family-home.jpg',
+                alt: 'Personal loans for families'
+              },
+              { 
+                title: 'Auto Loans', 
+                amount: '$5,000 - $75,000', 
+                icon: <TrendingUp />,
+                image: '/images/car-keys.jpg',
+                alt: 'Auto loans and car financing'
+              },
+              { 
+                title: 'Home Loans', 
+                amount: '$50,000 - $1,000,000', 
+                icon: <CheckCircle />,
+                image: '/images/happy-family-home.jpg',
+                alt: 'Home loans and mortgages'
+              },
+              { 
+                title: 'Business Loans', 
+                amount: '$10,000 - $500,000', 
+                icon: <Support />,
+                image: '/images/business-success.jpg',
+                alt: 'Business loans and financing'
+              },
+            ].map((loan, index) => (
+              <Grid item xs={12} sm={6} md={3} key={index}>
+                <Paper elevation={2} sx={{ p: 3, textAlign: 'center', height: '100%' }}>
+                  <Box
+                    component="img"
+                    src={loan.image}
+                    alt={loan.alt}
+                    sx={{
+                      width: '100%',
+                      height: 150,
+                      objectFit: 'cover',
+                      borderRadius: 1,
+                      mb: 2
+                    }}
+                  />
+                  <Box sx={{ color: 'primary.main', mb: 2 }}>
+                    {React.cloneElement(loan.icon, { sx: { fontSize: 40 } })}
+                  </Box>
+                  <Typography variant="h6" gutterBottom>
+                    {loan.title}
+                  </Typography>
+                  <Typography color="text.secondary" sx={{ fontWeight: 600 }}>
+                    {loan.amount}
+                  </Typography>
+                </Paper>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* Pre-Qualification Tool Section */}
+      <Container maxWidth="lg" sx={{ py: 8 }}>
+        <Box sx={{ textAlign: 'center', mb: 6 }}>
+          <Typography variant="h2" component="h2" gutterBottom>
+            Get Pre-Qualified Instantly
+          </Typography>
+          <Typography variant="h6" color="text.secondary" sx={{ mb: 4 }}>
+            Check your rate in 60 seconds without affecting your credit score
+          </Typography>
+        </Box>
+        <PreQualificationTool />
+      </Container>
+
+      {/* Financial Education Hub */}
+      <FinancialEducationHub />
+
+      {/* Customer Testimonials Section */}
+      <Box sx={{ bgcolor: 'background.default', py: 8 }}>
+        <Container maxWidth="lg">
+          <Box sx={{ textAlign: 'center', mb: 6 }}>
+            <Typography variant="h2" component="h2" gutterBottom>
+              What Our Customers Say
+            </Typography>
+            <Typography variant="h6" color="text.secondary" sx={{ mb: 4 }}>
+              Join thousands of satisfied customers who trust AmeriLend
+            </Typography>
+          </Box>
+          <Grid container spacing={4}>
+            {[
+              {
+                name: 'Michael Chen',
+                role: 'Small Business Owner',
+                image: '/images/customer-1.jpg',
+                quote: 'AmeriLend helped me expand my business with a quick and hassle-free loan. The entire process was smooth and professional.',
+                rating: 5
+              },
+              {
+                name: 'Sarah Johnson',
+                role: 'Homeowner',
+                image: '/images/customer-2.jpg',
+                quote: 'Got my dream home thanks to AmeriLend\'s excellent home loan program. Their team was supportive throughout the entire journey.',
+                rating: 5
+              },
+              {
+                name: 'David Rodriguez',
+                role: 'Professional',
+                image: '/images/customer-3.jpg',
+                quote: 'Fast approval, competitive rates, and outstanding customer service. I would recommend AmeriLend to anyone looking for a reliable lender.',
+                rating: 5
+              }
+            ].map((testimonial, index) => (
+              <Grid item xs={12} md={4} key={index}>
+                <Card sx={{ height: '100%', p: 3, textAlign: 'center' }}>
+                  <Box
+                    component="img"
+                    src={testimonial.image}
+                    alt={testimonial.name}
+                    sx={{
+                      width: 80,
+                      height: 80,
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                      mx: 'auto',
+                      mb: 2
+                    }}
+                  />
+                  <Box sx={{ mb: 2 }}>
+                    {Array.from({ length: testimonial.rating }).map((_, i) => (
+                      <CheckCircle key={i} sx={{ color: 'gold', fontSize: 20, mx: 0.25 }} />
+                    ))}
+                  </Box>
+                  <Typography variant="body1" sx={{ fontStyle: 'italic', mb: 2 }}>
+                    "{testimonial.quote}"
+                  </Typography>
+                  <Typography variant="h6" color="primary">
+                    {testimonial.name}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {testimonial.role}
+                  </Typography>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* Legal Compliance & Trust Section */}
+      <Box sx={{ bgcolor: 'grey.50', py: 6 }}>
+        <Container maxWidth="lg">
+          <Box sx={{ textAlign: 'center', mb: 4 }}>
+            <Typography variant="h3" component="h2" gutterBottom>
+              Trusted & Compliant
+            </Typography>
+            <Typography variant="h6" color="text.secondary" sx={{ mb: 4 }}>
+              We're committed to responsible lending and full regulatory compliance
+            </Typography>
+          </Box>
+          <Grid container spacing={3}>
+            <Grid item xs={12} md={6}>
+              <Card elevation={1} sx={{ p: 3, textAlign: 'center', height: '100%' }}>
+                <Typography variant="h6" gutterBottom color="primary">
+                  Federal Compliance
+                </Typography>
+                <Typography variant="body2" paragraph>
+                  Fully compliant with TILA, FCRA, ECOA, and other federal lending regulations
+                </Typography>
+                <Button
+                  variant="outlined"
+                  color="primary"
+                  component={Link}
+                  to="/legal/compliance"
+                  size="small"
+                >
+                  View Compliance Info
+                </Button>
+              </Card>
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Card elevation={1} sx={{ p: 3, textAlign: 'center', height: '100%' }}>
+                <Typography variant="h6" gutterBottom color="primary">
+                  Responsible Lending
+                </Typography>
+                <Typography variant="body2" paragraph>
+                  Committed to fair lending practices and consumer protection
+                </Typography>
+                <Button
+                  variant="outlined"
+                  color="primary"
+                  component={Link}
+                  to="/legal/responsible-lending"
+                  size="small"
+                >
+                  Learn More
+                </Button>
+              </Card>
+            </Grid>
+          </Grid>
+          <Box sx={{ textAlign: 'center', mt: 4 }}>
+            <Typography variant="body2" color="text.secondary">
+              Important Legal Documents: {' '}
+              <Button
+                variant="text"
+                component={Link}
+                to="/legal/terms-and-conditions"
+                size="small"
+                sx={{ textTransform: 'none', minWidth: 'auto', p: 0 }}
+              >
+                Terms & Conditions
+              </Button>
+              {' • '}
+              <Button
+                variant="text"
+                component={Link}
+                to="/legal/privacy-policy"
+                size="small"
+                sx={{ textTransform: 'none', minWidth: 'auto', p: 0 }}
+              >
+                Privacy Policy
+              </Button>
+              {' • '}
+              <Button
+                variant="text"
+                component={Link}
+                to="/legal/loan-agreement"
+                size="small"
+                sx={{ textTransform: 'none', minWidth: 'auto', p: 0 }}
+              >
+                Loan Agreement
+              </Button>
+            </Typography>
+          </Box>
+        </Container>
+      </Box>
+
+      {/* CTA Section */}
+      <Box
+        sx={{
+          background: `linear-gradient(135deg, rgba(212, 175, 55, 0.95) 0%, rgba(230, 197, 74, 0.95) 100%), url('/images/success-handshake.jpg')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          py: 8,
+          textAlign: 'center',
+        }}
+      >
+        <Container maxWidth="md">
+          <Typography variant="h2" component="h2" gutterBottom color="primary.main">
+            Ready to Get Started?
+          </Typography>
+          <Typography variant="h6" sx={{ mb: 4 }} color="primary.dark">
+            Join thousands of satisfied customers who trust AmeriLend for their financing needs
+          </Typography>
+          <Button
+            variant="contained"
+            color="primary"
+            size="large"
+            component={Link}
+            to="/register"
+            sx={{ px: 6, py: 2 }}
+          >
+            Apply Now - It's Free
+          </Button>
+        </Container>
+      </Box>
+    </Box>
+  );
+};
+
+export default LandingPage;

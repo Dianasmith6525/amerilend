@@ -1,0 +1,346 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: 'Force deployment (skip tests)'
+        required: false
+        default: 'false'
+
+env:
+  NODE_VERSION: '18'
+  DOCKER_REGISTRY: 'ghcr.io'
+  IMAGE_NAME: 'amerilend/platform'
+
+jobs:
+  # Security and Quality Checks
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          cd client && npm ci
+
+      - name: Run security audit
+        run: |
+          npm audit --audit-level high
+          cd client && npm audit --audit-level high
+
+      - name: Run SAST security scan
+        uses: github/super-linter@v5
+        env:
+          DEFAULT_BRANCH: main
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VALIDATE_JAVASCRIPT_ES: true
+          VALIDATE_TYPESCRIPT_ES: true
+          VALIDATE_JSON: true
+          VALIDATE_DOCKERFILE_HADOLINT: true
+
+  # Automated Tests
+  test:
+    runs-on: ubuntu-latest
+    if: github.event.inputs.force_deploy != 'true'
+    
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: amerilend_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          cd client && npm ci
+
+      - name: Run unit tests
+        run: npm test
+        env:
+          CI: true
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/amerilend_test
+          REDIS_URL: redis://localhost:6379
+
+      - name: Run integration tests
+        run: node enhanced-system-integration-test.js
+        env:
+          NODE_ENV: test
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/amerilend_test
+          REDIS_URL: redis://localhost:6379
+
+      - name: Build application
+        run: |
+          npm run build
+          cd client && npm run build
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: |
+            enhanced-integration-test-report.json
+            system-integration-test-report.json
+
+  # Build and Push Docker Image
+  build:
+    needs: [security-scan, test]
+    if: always() && (needs.security-scan.result == 'success' && (needs.test.result == 'success' || github.event.inputs.force_deploy == 'true'))
+    runs-on: ubuntu-latest
+    outputs:
+      image-tag: ${{ steps.meta.outputs.tags }}
+      image-digest: ${{ steps.build.outputs.digest }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.DOCKER_REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.DOCKER_REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push Docker image
+        id: build
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: Dockerfile.prod
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          platforms: linux/amd64
+
+  # Deploy to Production
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.7.0
+        with:
+          ssh-private-key: ${{ secrets.PROD_SSH_KEY }}
+
+      - name: Add server to known hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H ${{ secrets.PROD_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy to production server
+        run: |
+          ssh ${{ secrets.PROD_USER }}@${{ secrets.PROD_HOST }} -p 2222 << 'EOF'
+          set -e
+          
+          # Navigate to application directory
+          cd /opt/amerilend
+          
+          # Create backup
+          echo "Creating backup..."
+          docker-compose -f docker-compose.prod.yml exec -T db pg_dump -U amerilend amerilend_prod > /opt/amerilend/backups/pre-deploy-$(date +%Y%m%d_%H%M%S).sql
+          
+          # Pull latest changes
+          echo "Pulling latest changes..."
+          git fetch origin
+          git reset --hard origin/main
+          
+          # Update environment file if needed
+          if [ ! -f .env.production ]; then
+            echo "Creating production environment file..."
+            cp .env.production.template .env.production
+            echo "Please update .env.production with actual values"
+          fi
+          
+          # Pull new Docker image
+          echo "Pulling new Docker image..."
+          docker-compose -f docker-compose.prod.yml pull app
+          
+          # Stop services gracefully
+          echo "Stopping services..."
+          docker-compose -f docker-compose.prod.yml down --remove-orphans
+          
+          # Start services
+          echo "Starting services..."
+          docker-compose -f docker-compose.prod.yml up -d
+          
+          # Wait for services to be ready
+          echo "Waiting for services to start..."
+          sleep 60
+          
+          # Health check
+          echo "Performing health check..."
+          for i in {1..10}; do
+            if curl -f http://localhost:5000/api/health >/dev/null 2>&1; then
+              echo "✅ Health check passed"
+              break
+            fi
+            
+            if [ $i -eq 10 ]; then
+              echo "❌ Health check failed after 10 attempts"
+              docker-compose -f docker-compose.prod.yml logs app
+              exit 1
+            fi
+            
+            echo "Attempt $i failed, retrying in 10 seconds..."
+            sleep 10
+          done
+          
+          # Clean up old Docker images
+          echo "Cleaning up old Docker images..."
+          docker system prune -f
+          
+          echo "✅ Deployment completed successfully!"
+          EOF
+
+      - name: Verify deployment
+        run: |
+          # Wait a bit more for full startup
+          sleep 30
+          
+          # Test external endpoint if available
+          if curl -f https://amerilend.com/api/health >/dev/null 2>&1; then
+            echo "✅ External health check passed"
+          else
+            echo "⚠️ External health check failed - DNS may not be configured yet"
+          fi
+
+      - name: Post-deployment tests
+        run: |
+          ssh ${{ secrets.PROD_USER }}@${{ secrets.PROD_HOST }} -p 2222 << 'EOF'
+          cd /opt/amerilend
+          
+          # Run quick integration tests
+          docker-compose -f docker-compose.prod.yml exec -T app node healthcheck.js
+          
+          # Check service status
+          docker-compose -f docker-compose.prod.yml ps
+          
+          # Check logs for errors
+          docker-compose -f docker-compose.prod.yml logs --tail=50 app | grep -i error || echo "No errors found in logs"
+          EOF
+
+  # Notify deployment status
+  notify:
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    if: always()
+    
+    steps:
+      - name: Notify success
+        if: needs.deploy.result == 'success'
+        uses: 8398a7/action-slack@v3
+        with:
+          status: success
+          text: |
+            🚀 AmeriLend Platform deployed successfully to production!
+            
+            📊 Deployment Details:
+            • Branch: ${{ github.ref_name }}
+            • Commit: ${{ github.sha }}
+            • Triggered by: ${{ github.actor }}
+            
+            🌐 Application URL: https://amerilend.com
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify failure
+        if: needs.deploy.result == 'failure'
+        uses: 8398a7/action-slack@v3
+        with:
+          status: failure
+          text: |
+            ❌ AmeriLend Platform deployment failed!
+            
+            📊 Failure Details:
+            • Branch: ${{ github.ref_name }}
+            • Commit: ${{ github.sha }}
+            • Triggered by: ${{ github.actor }}
+            
+            Please check the deployment logs and fix the issues.
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Create deployment record
+        if: needs.deploy.result == 'success'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.repos.createDeployment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              ref: context.sha,
+              environment: 'production',
+              description: 'Automated production deployment',
+              auto_merge: false
+            });
+
+# Reusable workflows for other environments
+  deploy-staging:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Deploy to staging
+        run: echo "Deploy to staging environment"
+        # Similar deployment steps for staging

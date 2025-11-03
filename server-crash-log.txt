@@ -1,0 +1,340 @@
+[2025-10-31T23:10:45.958Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-10-31T23:10:45.974Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-10-31T23:10:45.977Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-10-31T23:10:45.979Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-10-31T23:10:45.980Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-10-31T23:10:45.984Z] [INFO] Port 5000 is available
+[2025-10-31T23:10:46.012Z] [INFO] Server process started with PID: 21916
+[2025-10-31T23:13:24.442Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-10-31T23:13:24.468Z] [WARN] Server process exited with code null and signal SIGTERM
+[2025-10-31T23:16:30.531Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-10-31T23:16:30.545Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-10-31T23:16:30.547Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-10-31T23:16:30.548Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-10-31T23:16:30.549Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-10-31T23:16:30.552Z] [INFO] Port 5000 is available
+[2025-10-31T23:16:30.570Z] [INFO] Server process started with PID: 18444
+[2025-10-31T23:27:22.264Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-10-31T23:27:22.275Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-10-31T23:27:22.276Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-10-31T23:27:22.277Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-10-31T23:27:22.277Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-10-31T23:27:22.281Z] [INFO] Port 5000 is available
+[2025-10-31T23:27:22.294Z] [INFO] Server process started with PID: 9988
+[2025-10-31T23:27:38.967Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-10-31T23:27:39.006Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-01T00:37:04.535Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T00:37:04.548Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T00:37:04.550Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T00:37:04.551Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T00:37:04.553Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T00:37:04.558Z] [INFO] Port 5000 is available
+[2025-11-01T00:37:04.583Z] [INFO] Server process started with PID: 32556
+[2025-11-01T00:37:47.452Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-01T00:37:47.494Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-01T00:37:57.019Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T00:37:57.035Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T00:37:57.041Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T00:37:57.047Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T00:37:57.049Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T00:37:57.052Z] [INFO] Port 5000 is available
+[2025-11-01T00:37:57.078Z] [INFO] Server process started with PID: 21848
+[2025-11-01T00:38:53.254Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-01T00:38:53.271Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-01T01:04:27.971Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T01:04:27.993Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T01:04:27.995Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T01:04:27.996Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T01:04:27.998Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T01:04:28.004Z] [INFO] Port 5000 is available
+[2025-11-01T01:04:28.035Z] [INFO] Server process started with PID: 4312
+[2025-11-01T01:04:44.756Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-01T01:04:44.802Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-01T14:46:07.497Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T14:46:07.525Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T14:46:07.526Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T14:46:07.529Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T14:46:07.531Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T14:46:07.535Z] [INFO] Port 5000 is available
+[2025-11-01T14:46:07.554Z] [INFO] Server process started with PID: 26200
+[2025-11-01T14:58:45.435Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T14:58:45.820Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T14:58:45.871Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T14:58:45.879Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T14:58:45.927Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T14:58:46.021Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-01T14:58:46.088Z] [WARN] Attempting to clear port 5000
+[2025-11-01T14:58:51.268Z] [INFO] Port 5000 cleanup completed
+[2025-11-01T14:58:54.309Z] [ERROR] Unable to clear port 5000
+[2025-11-01T14:58:54.326Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-01T14:58:54.333Z] [WARN] Restarting server (attempt 1/5)...
+[2025-11-01T14:58:57.357Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T14:58:57.437Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-01T14:58:57.587Z] [WARN] Attempting to clear port 5000
+[2025-11-01T14:59:04.668Z] [INFO] Port 5000 cleanup completed
+[2025-11-01T14:59:07.674Z] [ERROR] Unable to clear port 5000
+[2025-11-01T14:59:07.723Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-01T14:59:07.790Z] [WARN] Restarting server (attempt 2/5)...
+[2025-11-01T14:59:10.848Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T14:59:10.898Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-01T14:59:11.868Z] [WARN] Attempting to clear port 5000
+[2025-11-01T14:59:19.847Z] [INFO] Port 5000 cleanup completed
+[2025-11-01T14:59:20.221Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-01T15:10:19.160Z] [WARN] Server process exited with code 1 and signal null
+[2025-11-01T15:10:19.201Z] [INFO] Attempting automatic restart...
+[2025-11-01T15:10:24.432Z] [WARN] Restarting server (attempt 1/5)...
+[2025-11-01T15:10:27.563Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T15:10:28.449Z] [INFO] Port 5000 is available
+[2025-11-01T15:10:28.997Z] [INFO] Server process started with PID: 30568
+[2025-11-01T15:10:34.617Z] [WARN] Force killing unresponsive server process
+[2025-11-01T15:10:34.804Z] [WARN] Server process exited with code null and signal SIGKILL
+[2025-11-01T15:10:34.812Z] [INFO] Attempting automatic restart...
+[2025-11-01T15:10:39.922Z] [WARN] Restarting server (attempt 2/5)...
+[2025-11-01T15:10:42.960Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T15:10:43.006Z] [INFO] Port 5000 is available
+[2025-11-01T15:10:43.146Z] [INFO] Server process started with PID: 29328
+[2025-11-01T15:47:37.922Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T15:47:37.941Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T15:47:37.943Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T15:47:37.944Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T15:47:37.945Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T15:47:37.950Z] [INFO] Port 5000 is available
+[2025-11-01T15:47:37.975Z] [INFO] Server process started with PID: 5764
+[2025-11-01T15:49:06.212Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-01T15:49:06.355Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-01T17:11:50.910Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T17:11:50.955Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T17:11:50.956Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T17:11:50.959Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T17:11:50.962Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T17:11:50.967Z] [INFO] Port 5000 is available
+[2025-11-01T17:11:51.012Z] [INFO] Server process started with PID: 10652
+[2025-11-01T17:12:19.264Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-01T17:12:19.285Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-01T17:32:46.621Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T17:32:46.885Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T17:32:46.888Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T17:32:46.926Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T17:32:46.929Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T17:32:46.967Z] [INFO] Port 5000 is available
+[2025-11-01T17:32:47.004Z] [INFO] Server process started with PID: 30728
+[2025-11-01T17:40:46.094Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-01T17:40:46.134Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-01T17:42:04.594Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T17:42:04.613Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T17:42:04.614Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T17:42:04.619Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T17:42:04.620Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T17:42:04.624Z] [INFO] Port 5000 is available
+[2025-11-01T17:42:04.643Z] [INFO] Server process started with PID: 17832
+[2025-11-01T17:42:59.366Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-01T17:42:59.402Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-01T17:45:12.146Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T17:45:12.199Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T17:45:12.201Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T17:45:12.206Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T17:45:12.208Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T17:45:12.217Z] [INFO] Port 5000 is available
+[2025-11-01T17:45:12.254Z] [INFO] Server process started with PID: 31156
+[2025-11-01T17:45:42.142Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-01T17:45:42.184Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-01T17:46:43.668Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-01T17:46:43.791Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-01T17:46:43.831Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-01T17:46:43.878Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-01T17:46:43.975Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-01T17:46:44.034Z] [INFO] Port 5000 is available
+[2025-11-01T17:46:44.151Z] [INFO] Server process started with PID: 16244
+[2025-11-01T18:01:36.293Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-01T18:01:36.330Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-02T00:22:14.725Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T00:22:14.757Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-02T00:22:14.758Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-02T00:22:14.760Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-02T00:22:14.761Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-02T00:22:14.764Z] [INFO] Port 5000 is available
+[2025-11-02T00:22:14.789Z] [INFO] Server process started with PID: 7820
+[2025-11-02T00:24:32.634Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T00:24:32.644Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-02T00:24:32.645Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-02T00:24:32.647Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-02T00:24:32.648Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-02T00:24:32.649Z] [INFO] Port 5000 is available
+[2025-11-02T00:24:32.661Z] [INFO] Server process started with PID: 1352
+[2025-11-02T00:26:24.830Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T00:26:24.841Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-02T00:26:24.841Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-02T00:26:24.842Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-02T00:26:24.844Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-02T00:26:24.848Z] [INFO] Port 5000 is available
+[2025-11-02T00:26:24.869Z] [INFO] Server process started with PID: 5400
+[2025-11-02T00:31:40.108Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-02T00:31:40.131Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-02T00:31:42.682Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-02T00:31:43.718Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-02T00:38:35.185Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T00:38:35.197Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-02T00:38:35.199Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-02T00:38:35.200Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-02T00:38:35.201Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-02T00:38:35.206Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T00:38:35.213Z] [WARN] Attempting to clear port 5000
+[2025-11-02T00:38:35.951Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T00:38:38.961Z] [ERROR] Unable to clear port 5000
+[2025-11-02T00:38:38.964Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T00:38:38.966Z] [WARN] Restarting server (attempt 1/5)...
+[2025-11-02T00:38:42.000Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T00:38:42.045Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T00:38:42.120Z] [WARN] Attempting to clear port 5000
+[2025-11-02T00:38:42.979Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T00:38:45.991Z] [ERROR] Unable to clear port 5000
+[2025-11-02T00:38:45.994Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T00:38:45.995Z] [WARN] Restarting server (attempt 2/5)...
+[2025-11-02T00:38:49.007Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T00:38:49.012Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T00:38:49.015Z] [WARN] Attempting to clear port 5000
+[2025-11-02T00:38:49.596Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T00:38:52.610Z] [ERROR] Unable to clear port 5000
+[2025-11-02T00:38:52.611Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T00:38:52.613Z] [WARN] Restarting server (attempt 3/5)...
+[2025-11-02T00:38:55.624Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T00:38:55.628Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T00:38:55.631Z] [WARN] Attempting to clear port 5000
+[2025-11-02T00:38:56.251Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T00:38:59.267Z] [ERROR] Unable to clear port 5000
+[2025-11-02T00:38:59.271Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T00:38:59.285Z] [WARN] Restarting server (attempt 4/5)...
+[2025-11-02T00:39:02.300Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T00:39:02.310Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T00:39:02.358Z] [WARN] Attempting to clear port 5000
+[2025-11-02T00:39:03.315Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T00:39:06.324Z] [ERROR] Unable to clear port 5000
+[2025-11-02T00:39:06.326Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T00:39:06.343Z] [WARN] Restarting server (attempt 5/5)...
+[2025-11-02T00:39:09.450Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T00:39:09.713Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T00:39:09.770Z] [WARN] Attempting to clear port 5000
+[2025-11-02T00:39:10.470Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T00:39:13.483Z] [ERROR] Unable to clear port 5000
+[2025-11-02T00:39:13.485Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T00:40:08.425Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T00:40:08.520Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-02T00:40:08.640Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-02T00:40:08.733Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-02T00:40:08.989Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-02T00:40:09.478Z] [INFO] Port 5000 is available
+[2025-11-02T00:40:09.918Z] [INFO] Server process started with PID: 5476
+[2025-11-02T01:21:38.946Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:21:39.011Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-02T01:21:39.082Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-02T01:21:39.186Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-02T01:21:39.328Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-02T01:21:39.442Z] [INFO] Port 5000 is available
+[2025-11-02T01:21:39.491Z] [INFO] Server process started with PID: 580
+[2025-11-02T01:21:39.777Z] [WARN] Server process exited with code 1 and signal null
+[2025-11-02T01:21:39.779Z] [INFO] Attempting automatic restart...
+[2025-11-02T01:21:44.818Z] [WARN] Restarting server (attempt 1/5)...
+[2025-11-02T01:21:47.910Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:21:48.043Z] [INFO] Port 5000 is available
+[2025-11-02T01:21:48.192Z] [INFO] Server process started with PID: 6336
+[2025-11-02T01:21:48.623Z] [WARN] Server process exited with code 1 and signal null
+[2025-11-02T01:21:48.636Z] [INFO] Attempting automatic restart...
+[2025-11-02T01:21:53.646Z] [WARN] Restarting server (attempt 2/5)...
+[2025-11-02T01:21:54.839Z] [WARN] Force killing unresponsive server process
+[2025-11-02T01:21:56.665Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:21:56.759Z] [INFO] Port 5000 is available
+[2025-11-02T01:21:56.849Z] [INFO] Server process started with PID: 3108
+[2025-11-02T01:21:57.675Z] [WARN] Server process exited with code 1 and signal null
+[2025-11-02T01:21:57.782Z] [INFO] Attempting automatic restart...
+[2025-11-02T01:22:03.255Z] [WARN] Restarting server (attempt 3/5)...
+[2025-11-02T01:22:03.655Z] [WARN] Force killing unresponsive server process
+[2025-11-02T01:22:06.265Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:22:06.280Z] [INFO] Port 5000 is available
+[2025-11-02T01:22:06.332Z] [INFO] Server process started with PID: 16080
+[2025-11-02T01:22:06.545Z] [WARN] Server process exited with code 1 and signal null
+[2025-11-02T01:22:06.572Z] [INFO] Attempting automatic restart...
+[2025-11-02T01:22:12.642Z] [WARN] Restarting server (attempt 4/5)...
+[2025-11-02T01:22:13.401Z] [WARN] Force killing unresponsive server process
+[2025-11-02T01:22:16.407Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:22:16.446Z] [INFO] Port 5000 is available
+[2025-11-02T01:22:16.505Z] [INFO] Server process started with PID: 8960
+[2025-11-02T01:22:16.947Z] [WARN] Server process exited with code 1 and signal null
+[2025-11-02T01:22:16.949Z] [INFO] Attempting automatic restart...
+[2025-11-02T01:22:21.962Z] [WARN] Restarting server (attempt 5/5)...
+[2025-11-02T01:22:23.395Z] [WARN] Force killing unresponsive server process
+[2025-11-02T01:22:24.980Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:22:25.011Z] [INFO] Port 5000 is available
+[2025-11-02T01:22:25.122Z] [INFO] Server process started with PID: 4924
+[2025-11-02T01:22:25.747Z] [WARN] Server process exited with code 1 and signal null
+[2025-11-02T01:22:25.753Z] [ERROR] Maximum restart attempts (5) reached. Manual intervention required.
+[2025-11-02T01:22:31.972Z] [WARN] Force killing unresponsive server process
+[2025-11-02T01:23:21.451Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:23:21.469Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-02T01:23:21.491Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-02T01:23:21.496Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-02T01:23:21.500Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-02T01:23:21.502Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T01:23:21.504Z] [WARN] Attempting to clear port 5000
+[2025-11-02T01:23:22.984Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T01:23:26.027Z] [ERROR] Unable to clear port 5000
+[2025-11-02T01:23:26.074Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T01:23:26.117Z] [WARN] Restarting server (attempt 1/5)...
+[2025-11-02T01:23:29.165Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:23:29.167Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T01:23:29.168Z] [WARN] Attempting to clear port 5000
+[2025-11-02T01:23:29.630Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T01:23:32.632Z] [ERROR] Unable to clear port 5000
+[2025-11-02T01:23:32.636Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T01:23:32.649Z] [WARN] Restarting server (attempt 2/5)...
+[2025-11-02T01:23:35.666Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:23:35.695Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T01:23:35.708Z] [WARN] Attempting to clear port 5000
+[2025-11-02T01:23:37.352Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T01:23:40.365Z] [ERROR] Unable to clear port 5000
+[2025-11-02T01:23:40.367Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T01:23:40.386Z] [WARN] Restarting server (attempt 3/5)...
+[2025-11-02T01:23:43.393Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:23:43.417Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T01:23:43.434Z] [WARN] Attempting to clear port 5000
+[2025-11-02T01:23:44.243Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T01:23:47.260Z] [ERROR] Unable to clear port 5000
+[2025-11-02T01:23:47.261Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T01:23:47.262Z] [WARN] Restarting server (attempt 4/5)...
+[2025-11-02T01:23:50.266Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:23:50.289Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T01:23:50.336Z] [WARN] Attempting to clear port 5000
+[2025-11-02T01:23:51.284Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T01:23:54.290Z] [ERROR] Unable to clear port 5000
+[2025-11-02T01:23:54.325Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T01:23:54.355Z] [WARN] Restarting server (attempt 5/5)...
+[2025-11-02T01:23:57.392Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:23:57.395Z] [WARN] Port 5000 is in use, clearing...
+[2025-11-02T01:23:57.405Z] [WARN] Attempting to clear port 5000
+[2025-11-02T01:23:58.065Z] [INFO] Port 5000 cleanup completed
+[2025-11-02T01:24:01.078Z] [ERROR] Unable to clear port 5000
+[2025-11-02T01:24:01.084Z] [ERROR] Failed to start server: Port 5000 is still in use
+[2025-11-02T01:24:35.499Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:24:35.528Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-02T01:24:35.530Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-02T01:24:35.532Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-02T01:24:35.534Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-02T01:24:35.542Z] [INFO] Port 5000 is available
+[2025-11-02T01:24:35.564Z] [INFO] Server process started with PID: 8988
+[2025-11-02T01:35:46.072Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:35:46.096Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-02T01:35:46.097Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-02T01:35:46.102Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-02T01:35:46.103Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-02T01:35:46.106Z] [INFO] Port 5000 is available
+[2025-11-02T01:35:46.123Z] [INFO] Server process started with PID: 18708
+[2025-11-02T01:36:04.558Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-02T01:36:04.651Z] [WARN] Server process exited with code 3221225786 and signal null
+[2025-11-02T01:39:58.106Z] [INFO] 🚀 Starting AmeriLend Crash-Resistant Server...
+[2025-11-02T01:39:58.142Z] [INFO] 💪 Crash-resistant server manager is running
+[2025-11-02T01:39:58.143Z] [INFO] 📊 Health checks every 30 seconds, auto-restart enabled (max 5 attempts)
+[2025-11-02T01:39:58.144Z] [INFO] 📝 Logs are written to: C:\Users\USER\Amerilend\server-crash-log.txt
+[2025-11-02T01:39:58.145Z] [INFO] 🔄 Press Ctrl+C to shutdown gracefully
+[2025-11-02T01:39:58.146Z] [INFO] Port 5000 is available
+[2025-11-02T01:39:58.179Z] [INFO] Server process started with PID: 4892
+[2025-11-02T01:40:04.919Z] [INFO] 🛑 Shutting down AmeriLend server manager...
+[2025-11-02T01:40:04.946Z] [WARN] Server process exited with code 3221225786 and signal null
